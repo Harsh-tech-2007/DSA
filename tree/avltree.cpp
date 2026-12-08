@@ -1,8 +1,11 @@
+
 #include <iostream>
 #include <algorithm>
+#include <vector>
 using namespace std;
 
-struct Node {
+class Node {
+public:
     int key, height;
     Node *left, *right;
 
@@ -47,6 +50,15 @@ Node* leftRotate(Node* x) {
     return y;
 }
 
+Node* minValueNode(Node* root) {
+    Node* current = root;
+
+    while (current->left)
+        current = current->left;
+
+    return current;
+}
+
 Node* insert(Node* root, int key) {
 
     if (!root)
@@ -54,8 +66,10 @@ Node* insert(Node* root, int key) {
 
     if (key < root->key)
         root->left = insert(root->left, key);
+
     else if (key > root->key)
         root->right = insert(root->right, key);
+
     else
         return root;
 
@@ -81,18 +95,9 @@ Node* insert(Node* root, int key) {
     if (balance < -1 && key < root->right->key) {
         root->right = rightRotate(root->right);
         return leftRotate(root);
-    }
+    } 
 
     return root;
-}
-
-Node* minValueNode(Node* root) {
-    Node* current = root;
-
-    while (current->left)
-        current = current->left;
-
-    return current;
 }
 
 Node* deleteNode(Node* root, int key) {
@@ -115,21 +120,21 @@ Node* deleteNode(Node* root, int key) {
                 delete root;
                 return NULL;
             }
-
             else {
                 *root = *temp;
                 delete temp;
             }
         }
-
         else {
             Node* temp = minValueNode(root->right);
 
             root->key = temp->key;
-
             root->right = deleteNode(root->right, temp->key);
         }
     }
+
+    if (!root)
+        return root;
 
     root->height = 1 + max(getHeight(root->left), getHeight(root->right));
 
@@ -159,7 +164,8 @@ Node* deleteNode(Node* root, int key) {
 }
 
 void inorder(Node* root) {
-    if (!root) return;
+    if (!root)
+        return;
 
     inorder(root->left);
     cout << root->key << " ";
@@ -168,18 +174,18 @@ void inorder(Node* root) {
 
 int main() {
 
+    vector<int> arr = {6, 3, 11, 5, 7, 18, 12, 2, 11};
+
     Node* root = NULL;
 
-    root = insert(root, 30);
-    root = insert(root, 20);
-    root = insert(root, 10);
-    root = insert(root, 40);
-    root = insert(root, 50);
+    for (int val : arr) {
+        root = insert(root, val);
+    }
 
     cout << "Before deletion: ";
     inorder(root);
 
-    root = deleteNode(root, 20);
+    root = deleteNode(root, 7);
 
     cout << "\nAfter deletion: ";
     inorder(root);

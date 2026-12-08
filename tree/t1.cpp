@@ -127,6 +127,15 @@ void Number_of_leaf_nodes(Node *root,int &c){
 
 }
 
+int height(Node *root){
+
+    if(root==nullptr){
+        return 0;
+    }
+
+    return 1 + max(height(root->left), height(root->right));
+
+}
 
 int main(){
     vector<int> preoder = {1, 2, -1, -1, 3, 4, -1, -1, 5, -1, -1};

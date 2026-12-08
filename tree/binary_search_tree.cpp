@@ -57,7 +57,6 @@ void inorder(Node* root) {
     inorder(root->right);
 }
 
-
 void BFS(Node* root){
 
     queue<Node *> q;
